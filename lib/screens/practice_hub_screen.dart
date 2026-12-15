@@ -5,6 +5,7 @@ import 'drill_screen.dart';
 import 'listening_screen.dart';
 import 'match_screen.dart';
 import 'practice_screen.dart';
+import 'vocab_screen.dart';
 import 'word_builder_screen.dart';
 import 'words_screen.dart';
 
@@ -48,6 +49,8 @@ class PracticeHubScreen extends StatelessWidget {
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
+          _tile(context, Icons.translate, 'কুরআনের শব্দভাণ্ডার',
+              'ক্রিয়া, শরীর, ফল, প্রকৃতি ও আরও', const VocabHomeScreen()),
           _tile(context, Icons.hearing, 'শুনে হরফ চিনুন',
               'কান দিয়ে পার্থক্য বুঝুন', const ListeningScreen()),
           _tile(context, Icons.draw, 'লেখা ও উচ্চারণ',
