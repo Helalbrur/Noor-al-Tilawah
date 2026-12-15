@@ -1,7 +1,11 @@
 import 'package:flutter/material.dart';
 
+import '../data/drills.dart';
+import 'drill_screen.dart';
 import 'listening_screen.dart';
+import 'match_screen.dart';
 import 'practice_screen.dart';
+import 'word_builder_screen.dart';
 import 'words_screen.dart';
 
 class PracticeHubScreen extends StatelessWidget {
@@ -50,6 +54,31 @@ class PracticeHubScreen extends StatelessWidget {
               'আঙুলে লিখুন, রেকর্ড করুন', const PracticeScreen()),
           _tile(context, Icons.link, 'হরফ জোড়া দিয়ে শব্দ',
               'বানান করে পড়ুন', const WordsScreen()),
+          _tile(context, Icons.extension, 'শব্দ গঠন', 'হরফ সাজিয়ে শব্দ বানান',
+              const WordBuilderScreen()),
+          _tile(context, Icons.grid_view, 'জোড়া মেলান', 'হরফ ও নামের খেলা',
+              const MatchScreen()),
+          _tile(
+              context,
+              Icons.edit_note,
+              'হরকত অনুশীলন',
+              'যবর, যের, পেশ, সাকিন, তানভীন',
+              const DrillScreen(
+                  title: 'হরকত অনুশীলন', build10: harakatQuestions)),
+          _tile(
+              context,
+              Icons.compare_arrows,
+              'কাছাকাছি হরফ',
+              'শুনে পার্থক্য করুন',
+              const DrillScreen(
+                  title: 'কাছাকাছি হরফ', build10: similarQuestions)),
+          _tile(
+              context,
+              Icons.fact_check,
+              'মিশ্র তাজবীদ পরীক্ষা',
+              'সব নিয়ম থেকে ১০টি প্রশ্ন',
+              const DrillScreen(
+                  title: 'তাজবীদ পরীক্ষা', build10: ruleQuestions)),
         ],
       ),
     );
