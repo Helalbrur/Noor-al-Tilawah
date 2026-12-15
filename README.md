@@ -1,3 +1,5 @@
+![Noor al-Tilawah](docs/logo.png)
+
 # Noor al-Tilawah (نور التلاوة)
 
 A Flutter app, in Bangla, for learning to read the Quran from zero.
@@ -45,9 +47,19 @@ sudo apt install libgstreamer1.0-dev libgstreamer-plugins-base1.0-dev
 
 Synthetic speech and file sharing do not work on Linux desktop.
 
+## Configuration
+Project name, version, application ID and developer details are read from `.env`:
+
+```bash
+cp .env.example .env
+flutter run --dart-define-from-file=.env
+```
+
+`.env` is not committed. Do not store secrets in it, because the values are built into the app.
+
 ## Build an APK
 ```bash
-flutter build apk --release
+flutter build apk --release --dart-define-from-file=.env
 ```
 Output: `build/app/outputs/flutter-apk/app-release.apk`
 

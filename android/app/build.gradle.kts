@@ -4,6 +4,19 @@ plugins {
     id("dev.flutter.flutter-gradle-plugin")
 }
 
+// Reads the same .env file that Flutter receives.
+val env: Map<String, String> = rootProject.file("../.env")
+    .takeIf { it.exists() }
+    ?.readLines()
+    ?.map { it.trim() }
+    ?.filter { !it.startsWith("#") && "=" in it }
+    ?.associate {
+        it.substringBefore("=").trim() to
+            it.substringAfter("=").trim().removeSurrounding("\"")
+    }
+    ?.filterValues { it.isNotEmpty() }
+    ?: emptyMap()
+
 android {
     namespace = "com.example.arabic_app"
     compileSdk = flutter.compileSdkVersion
@@ -16,7 +29,8 @@ android {
 
     defaultConfig {
         // TODO: Specify your own unique Application ID (https://developer.android.com/studio/build/application-id.html).
-        applicationId = "com.example.arabic_app"
+        applicationId = env["APP_ID"] ?: "com.example.arabic_app"
+        manifestPlaceholders["appName"] = env["APP_NAME"] ?: "Noor al-Tilawah"
         // You can update the following values to match your application needs.
         // For more information, see: https://flutter.dev/to/review-gradle-config.
         minSdk = flutter.minSdkVersion
@@ -25,8 +39,8 @@ android {
         // is added automatically by Flutter. (https://developer.android.com/studio/build/configure-apk-splits#configure-APK-versions)
         // You can force using the value of versionCode by specifying the `-P force-version-code-ignoring-abi=true`
         // flag during build.
-        versionCode = flutter.versionCode
-        versionName = flutter.versionName
+        versionCode = env["APP_BUILD"]?.toInt() ?: flutter.versionCode
+        versionName = env["APP_VERSION"] ?: flutter.versionName
     }
 
     buildTypes {

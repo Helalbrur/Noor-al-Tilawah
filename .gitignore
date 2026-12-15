@@ -34,6 +34,7 @@ Thumbs.db
 *.jks
 *.keystore
 .env
+!.env.example
 
 # iOS and macOS
 **/ios/Pods/

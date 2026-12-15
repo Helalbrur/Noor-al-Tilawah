@@ -12,6 +12,7 @@ class DeveloperScreen extends StatelessWidget {
       (Icons.email_outlined, developerEmail),
       (Icons.phone_outlined, developerPhone),
       (Icons.language, developerWebsite),
+      (Icons.code, repoUrl),
     ];
     return Scaffold(
       appBar: AppBar(title: const Text('ডেভেলপার')),
