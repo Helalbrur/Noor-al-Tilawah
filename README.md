@@ -71,3 +71,6 @@ lib/
 ## Credits
 - Quran text: [quran-json](https://github.com/risan/quran-json) by Risan Bagja Pradana (CC BY-SA 4.0), sourced from quranenc.com
 - Fonts: Amiri, Amiri Quran and Hind Siliguri (SIL Open Font License)
+
+## License
+The source code is released under the [MIT License](LICENSE). The Quran text and fonts keep their own licenses, listed in Credits.
