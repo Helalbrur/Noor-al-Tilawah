@@ -1,38 +1,73 @@
-# আরবি শিখি (পর্যায় ১)
+# Noor al-Tilawah (نور التلاوة)
 
-## চালানোর নিয়ম
-1. Flutter SDK ইনস্টল করুন (docs.flutter.dev)।
-2. এই ফোল্ডারে: `flutter create .`
-3. `flutter pub get`
-4. ফোন যুক্ত করে: `flutter run`
+A Flutter app, in Bangla, for learning to read the Quran from zero.
 
-## এখন যা আছে
-- ২৮টি হরফ, ৭টি পাঠ, চার আকৃতি
-- প্রতি পাঠে কুইজ, ৮০% পেলে পরের পাঠ খোলে
-- ভুল হরফের ১, ৩, ৭ দিনের রিভিশন
-- হরকত, মাদ, তাজবীদ ও প্রাথমিক ব্যাকরণের পাঠ ও প্রশ্ন (প্রকাশের আগে যোগ্য ক্বারী ও আরবি শিক্ষক দিয়ে যাচাই করুন)
+> Status: early development. An app cannot replace a qualified teacher. Recite to one to confirm your pronunciation.
 
-## বাকি
-- ক্বারীর অডিও ও উচ্চারণ যাচাই
-- হরকত থেকে আয়াত পর্যন্ত কায়দার পাঠ
-- হোমওয়ার্ক, লগইন ও সিঙ্ক
+## Features
+- 28 Arabic letters in 7 lessons, with isolated, initial, medial and final forms
+- Lesson quizzes (80% unlocks the next lesson) and 1/3/7 day revision
+- Rules for harakat, madd, tajweed, waqf and basic grammar
+- Listening quiz, letter tracing and joined-word reading
+- Voice recording, playback and sharing with a teacher
+- Short surahs, placement test and daily streak
+- Light and dark themes
 
-## অডিও
-- `assets/audio/`-এ রেকর্ডিং রাখলে সেটি বাজবে, না থাকলে ফোনের যান্ত্রিক আরবি কণ্ঠ।
-- ফোনে আরবি Text-to-speech ভাষা ইনস্টল থাকতে হবে।
-- Android 11+ এ `flutter create .` চালানোর পর `android/app/src/main/AndroidManifest.xml`-এর `<manifest>` এর ভেতরে যোগ করুন:
+## Requirements
+- Flutter (stable channel)
+- Android Studio with the Android SDK and command-line tools
+- A JDK with a compiler (21 is a good choice)
+
+## Run
+```bash
+git clone <your-repository-url>
+cd <repository-folder>
+flutter pub get
+flutter run
+```
+
+If the `android/` folder is missing, run `flutter create .` first, then add this inside `<manifest>` in `android/app/src/main/AndroidManifest.xml`:
 
 ```xml
+<uses-permission android:name="android.permission.RECORD_AUDIO"/>
 <queries>
   <intent>
-    <action android:name="android.intent.action.TTS_SERVICE" />
+    <action android:name="android.intent.action.TTS_SERVICE"/>
   </intent>
 </queries>
 ```
 
-## রেকর্ডিং অনুমতি
-- Android: `AndroidManifest.xml`-এর `<manifest>` এর ভেতরে `<uses-permission android:name="android.permission.RECORD_AUDIO" />`
-- iOS: `Info.plist`-এ `NSMicrophoneUsageDescription`
+On Linux desktop, install the audio libraries first:
 
-## কুরআনের টেক্সট
-`lib/data/surahs.dart` quran-json 3.1.2 (CC BY-SA 4.0, Risan Bagja Pradana; উৎস quranenc.com) থেকে তৈরি। অ্যাপে কৃতজ্ঞতা উল্লেখ করুন, প্রকাশের আগে মুসহাফের সাথে মিলিয়ে নিন এবং একটি কুরআনিক ফন্ট যোগ করুন।
+```bash
+sudo apt install libgstreamer1.0-dev libgstreamer-plugins-base1.0-dev
+```
+
+Synthetic speech and file sharing do not work on Linux desktop.
+
+## Build an APK
+```bash
+flutter build apk --release
+```
+Output: `build/app/outputs/flutter-apk/app-release.apk`
+
+## Audio
+Put reciter recordings in `assets/audio/`, using the file names in `docs/recording_list.csv`. Without a recording, letters, words and rule examples use the phone's synthetic Arabic voice, which is not a pronunciation standard. Surahs are never read by the synthetic voice.
+
+## Project layout
+```
+lib/
+  data/       letters, rules, words, surahs
+  screens/    app screens
+  services/   progress and audio
+  widgets/    listen and record controls
+```
+
+## Before release
+- Have a qualified qari and Arabic teacher review the lesson content
+- Compare the Quran text with a printed mushaf
+- Change the `com.example` application ID and set up a signing key
+
+## Credits
+- Quran text: [quran-json](https://github.com/risan/quran-json) by Risan Bagja Pradana (CC BY-SA 4.0), sourced from quranenc.com
+- Fonts: Amiri, Amiri Quran and Hind Siliguri (SIL Open Font License)
