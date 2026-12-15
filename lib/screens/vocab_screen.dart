@@ -133,6 +133,10 @@ class VocabCategoryScreen extends StatelessWidget {
                           Text(category.words[j].ar,
                               style: _arabic,
                               textDirection: TextDirection.rtl),
+                          Text(category.words[j].pr,
+                              style: TextStyle(
+                                  color: Theme.of(context).colorScheme.primary,
+                                  fontWeight: FontWeight.w600)),
                           Text(category.words[j].bn),
                         ],
                       ),
@@ -154,7 +158,10 @@ class VocabCategoryScreen extends StatelessWidget {
 class VerbsScreen extends StatelessWidget {
   const VerbsScreen({super.key});
 
-  Widget _row(String label, String ar, String bn, String id) => Padding(
+  Widget _row(
+          BuildContext context, String label, String ar, String pr, String bn,
+          String id) =>
+      Padding(
         padding: const EdgeInsets.symmetric(vertical: 4),
         child: Row(
           children: [
@@ -164,6 +171,10 @@ class VerbsScreen extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(ar, style: _arabic, textDirection: TextDirection.rtl),
+                  Text(pr,
+                      style: TextStyle(
+                          color: Theme.of(context).colorScheme.primary,
+                          fontWeight: FontWeight.w600)),
                   Text(bn),
                 ],
               ),
@@ -185,7 +196,7 @@ class VerbsScreen extends StatelessWidget {
               padding: const EdgeInsets.all(14),
               child: Text(
                 'রূপগুলো সে (পুং, একবচন) অনুযায়ী। ভবিষ্যৎ = "সَ" + বর্তমান রূপ, '
-                'এটি শেখার সুবিধার নিয়ম। সব রূপ কুরআনে এই আকারে নাও আসতে পারে।',
+                'এটি শেখার সুবিধার নিয়ম। বাংলা উচ্চারণ আনুমানিক; সঠিক উচ্চারণ শুনে ও শিক্ষকের কাছে শিখুন। সব রূপ কুরআনে এই আকারে নাও আসতে পারে।',
                 style: Theme.of(context).textTheme.bodySmall,
               ),
             ),
@@ -196,11 +207,12 @@ class VerbsScreen extends StatelessWidget {
                 padding: const EdgeInsets.all(12),
                 child: Column(
                   children: [
-                    _row('অতীত', verbs[i].past, verbs[i].bnPast, 'vb${i}_p'),
-                    _row('বর্তমান', verbs[i].present, verbs[i].bnPresent,
-                        'vb${i}_m'),
-                    _row('ভবিষ্যৎ', verbs[i].future, verbs[i].bnFuture,
-                        'vb${i}_f'),
+                    _row(context, 'অতীত', verbs[i].past, verbs[i].prPast,
+                        verbs[i].bnPast, 'vb${i}_p'),
+                    _row(context, 'বর্তমান', verbs[i].present, verbs[i].prPresent,
+                        verbs[i].bnPresent, 'vb${i}_m'),
+                    _row(context, 'ভবিষ্যৎ', verbs[i].future, verbs[i].prFuture,
+                        verbs[i].bnFuture, 'vb${i}_f'),
                   ],
                 ),
               ),
